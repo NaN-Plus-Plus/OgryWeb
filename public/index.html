@@ -7,10 +7,18 @@
     <title>OGRY</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Barlow:wght@400;600&family=Fira+Code:wght@500&display=swap">
     <link rel="stylesheet" href="style.css">
+    <script src="gallery.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
     <div class="wipe" id="wipe" aria-hidden="true"></div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia" hidden>
+        <button class="lb-close" id="lbClose" aria-label="Zamknij">×</button>
+        <button class="lb-nav prev" id="lbPrev" aria-label="Poprzednie zdjęcie">←</button>
+        <img id="lbImg" alt="">
+        <button class="lb-nav next" id="lbNext" aria-label="Następne zdjęcie">→</button>
+    </div>
 
     <div class="track" id="track">
 
@@ -122,6 +130,7 @@
             </div>
 
             <article class="page" id="gallery" hidden data-title="Galeria">
+                <a class="drive mono" href="https://drive.google.com/drive/folders/1anN8xqMDHmzG89AbY61oAWep7sg2VICt?usp=sharing" target="_blank" rel="noopener">Więcej zdjęć ↗</a>
                 <div class="grid" id="ggrid"></div>
             </article>
 

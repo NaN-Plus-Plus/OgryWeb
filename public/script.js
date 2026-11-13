@@ -65,9 +65,46 @@ document.querySelectorAll('[data-back]').forEach(button => {
   button.onclick = goBack;
 });
 
+const lightbox = $('#lightbox');
+const lbImg = $('#lbImg');
+let lbIndex = 0;
+let lbOpener = null;
+
+function showPhoto(i) {
+  const n = galleryFiles.length;
+  lbIndex = (i + n) % n;
+  lbImg.src = 'img/photos/gallery/' + encodeURIComponent(galleryFiles[lbIndex]);
+}
+
+function openLightbox(i, opener) {
+  lbOpener = opener;
+  showPhoto(i);
+  lightbox.hidden = false;
+  $('#lbClose').focus();
+}
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  lbImg.removeAttribute('src');
+  if (lbOpener) lbOpener.focus();
+}
+
 addEventListener('keydown', e => {
+  if (!lightbox.hidden) {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showPhoto(lbIndex - 1);
+    if (e.key === 'ArrowRight') showPhoto(lbIndex + 1);
+    return;
+  }
   if (e.key === 'Escape') goBack();
 });
+
+$('#lbClose').onclick = closeLightbox;
+$('#lbPrev').onclick = () => showPhoto(lbIndex - 1);
+$('#lbNext').onclick = () => showPhoto(lbIndex + 1);
+lightbox.onclick = e => {
+  if (e.target === lightbox) closeLightbox();
+};
 
 const days = [
   [
@@ -92,10 +129,9 @@ const speakers = [
   ["Brenton Wildes", "The history of Lingo.", "Brenton Wildes has been a fan of games and puzzles since he was a young child. Creator of Lingo, Lingo 2, and the upcoming title Commune, his games explore the weirdness of language from within a giant puzzle box. Brenton holds a Master's degree in Computer Science. A former educator, he has worked as a software developer for the past decade. He is from Florida, USA, where he lives with his wife and three kids.", "img/photos/BW.png"],
 ];
 
-const archive = [
-  ["TBA", "TBA", "TBA", []],
-  ["TBA", "TBA", "TBA", []]
-];
+const videos = ["5G2CMJgIJUo", "YZ3wKkFoabU", "qWD0X0DuIT4"];
+
+const embed = id => `<iframe src="https://www.youtube.com/embed/${id}" title="YouTube video player" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
 
 const tile = text => `<div class="ph">${text}</div>`;
 
@@ -181,17 +217,16 @@ function layout() {
 new ResizeObserver(layout).observe(people);
 layout();
 
-$('#ggrid').innerHTML = ["", "", "", "", "", "", "", "", ""].map(tile).join('');
+const galleryFiles = window.GALLERY || [];
 
-$('#arch').innerHTML = archive.map(a => `
-  <details>
-    <summary>
-      <b>${a[0]}</b>
-      <span>${a[1]}</span>
-    </summary>
-    <p>${a[2]}</p>
-    <div class="grid">
-      ${a[3].length ? a[3].map(tile).join('') : '<div class="ph next">Wkrótce</div>'}
-    </div>
-  </details>
-`).join('');
+const photo = file => `<button type="button" class="pic"><img src="img/photos/gallery/${encodeURIComponent(file)}" alt="" loading="lazy" decoding="async"></button>`;
+
+$('#ggrid').innerHTML = galleryFiles.length
+  ? galleryFiles.map(photo).join('')
+  : ["", "", "", "", "", "", "", "", ""].map(tile).join('');
+
+$('#ggrid').querySelectorAll('.pic').forEach((button, i) => {
+  button.onclick = () => openLightbox(i, button);
+});
+
+$('#arch').innerHTML = `<div class="vids">${videos.map(embed).join('')}</div>`;
