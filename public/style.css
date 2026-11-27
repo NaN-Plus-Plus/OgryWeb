@@ -389,11 +389,63 @@ a:hover { color: var(--green); }
 }
 
 .day-label {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
   display: inline-block;
   font: 500 16px 'Fira Code', monospace;
+  background: transparent;
+  color: var(--green);
+  border: 2px solid var(--green);
+  padding: 8px 18px;
+}
+
+.day-label.on {
   background: var(--green);
   color: var(--ink);
-  padding: 10px 18px;
+}
+
+.day-label:not(.on):hover { background: rgba(255, 255, 255, 0.08); }
+.day-label:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.slot time .to {
+  display: block;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.past-sep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 22px;
+}
+
+.past-sep::before,
+.past-sep::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+
+.past-sep span {
+  color: var(--green);
+  font-size: 16px;
+}
+
+.card.logo:nth-child(n) .avatar:has(img) {
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  padding: 18%;
+  box-sizing: border-box;
+}
+
+.card.logo .avatar img {
+  object-fit: contain;
+  transform: none;
 }
 
 .slot {
@@ -533,7 +585,7 @@ a:hover { color: var(--green); }
 .card .b {
   display: flex;
   flex-direction: column;
-  min-height: 230px;
+  min-height: 200px;
   padding: 12px 16px 16px;
 }
 

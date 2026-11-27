@@ -107,18 +107,31 @@ lightbox.onclick = e => {
 };
 
 const days = [
-  [
-    ["13:00", "Rozpoczęcie wydarzenia i otwarcie wystawy Komunikacja Niewerbalna w Grach.", "", "Hol", 0, ""],
-    ["13:15", "Realia historyczne w grach bitewnych.", "Maciej Król", "1.43", 2, "Prelekcja"],
-    ["14:00", "Polska edycja Bolt Action.", "Maciej Król", "1.43", 2, "Prelekcja"],
-    ["15:30", "The history of Lingo.", "Brenton Wildes", "1.43", 3, "Spotkanie z auotrem"],
-    ["16:00", "TBA", "", "1.43", 0, ""],
-    ["17:20", "Gry niezależne językowo - Czy to się opłaca?", "Paulina Michałowska", "1.43", 1, "Prelekcja"],
-    ["18:00", "Groza, która nie krzyczy. O pisaniu horroru przez milczenie.", "Aleks Boniewski", "1.43", 2, "Prelekcja"],
-    ["18:40", "Warsztat tłumacza a rosnąca rola AI - czy jest się czego bać?", "Jan Marcinkowski", "1.43", 3, "Prelekcja"],
-    ["19:20", "Czy przestanie się wydawać gry po polsku?", "Paulina Michałowska, Aleks Boniewski, Jan Marcinkowski", "1.43", 0, "Panel dyskusyjny"],
-    ["20:00", "Zakończenie wydarzenia.", "", "1.43", 0, ""]
-  ]
+  {
+    label: "4.12",
+    slots: [
+      ["16:30", "Otwarcie wydarzenia.", "", "-", 0, ""],
+      ["16:30", "Panel 1.", "NaN++", "-", 1, "Warsztaty"],
+      ["17:00", "Część konferencyjna.", "", "-", 0, "Konferencja"],
+      ["18:15", "Panel 2.", "", "-", 0, "Warsztaty"],
+      ["20:15", "Zakończenie wydarzenia.", "", "-", 0, ""]
+    ]
+  },
+  {
+    label: "6.11",
+    slots: [
+      ["13:00", "Rozpoczęcie wydarzenia i otwarcie wystawy Komunikacja Niewerbalna w Grach.", "", "Hol", 0, ""],
+      ["13:15", "Realia historyczne w grach bitewnych.", "Maciej Król", "1.43", 2, "Prelekcja"],
+      ["14:00", "Polska edycja Bolt Action.", "Maciej Król", "1.43", 2, "Prelekcja"],
+      ["15:30", "The history of Lingo.", "Brenton Wildes", "1.43", 3, "Spotkanie z auotrem"],
+      //["16:00", "TBA", "", "1.43", 0, ""],
+      ["17:20", "Gry niezależne językowo - Czy to się opłaca?", "Paulina Michałowska", "1.43", 1, "Prelekcja"],
+      ["18:00", "Groza, która nie krzyczy. O pisaniu horroru przez milczenie.", "Aleks Boniewski", "1.43", 2, "Prelekcja"],
+      ["18:40", "Warsztat tłumacza a rosnąca rola AI - czy jest się czego bać?", "Jan Marcinkowski", "1.43", 3, "Prelekcja"],
+      ["19:20", "Czy przestanie się wydawać gry po polsku?", "Paulina Michałowska, Aleks Boniewski, Jan Marcinkowski", "1.43", 0, "Panel dyskusyjny"],
+      ["20:00", "Zakończenie wydarzenia.", "", "1.43", 0, ""]
+    ]
+  }
 ];
 
 const speakers = [
@@ -129,7 +142,12 @@ const speakers = [
   ["Brenton Wildes", "The history of Lingo.", "Brenton Wildes has been a fan of games and puzzles since he was a young child. Creator of Lingo, Lingo 2, and the upcoming title Commune, his games explore the weirdness of language from within a giant puzzle box. Brenton holds a Master's degree in Computer Science. A former educator, he has worked as a software developer for the past decade. He is from Florida, USA, where he lives with his wife and three kids.", "img/photos/BW.png"],
 ];
 
-const videos = ["5G2CMJgIJUo", "YZ3wKkFoabU", "qWD0X0DuIT4"];
+const upcomingSpeakers = [
+  ["Alex Polin", "Why we should all make remakes.", "Academic Teacher at PJATK. 10 years of experience as QA analyst + 5 years in Game Dev as a designer, manager and producer working on Mobile, VR and PC titles. Ex. Head of Studio at Chronospace. Currently an Academic Teacher at PJATK Gdansk and a lecturer at the University of Gdansk, teaching Game Design and Management subjects.", "img/photos/AP.png", "O prelegencie"],
+  ["NaN++", "-", "Koło naukowe NaN++ to grupa miłośników game devu i wszystkiego, co się z nim wiąże. Dzielimy się swoją wiedzą z innymi, ucząc się od siebie nawzajem.", "img/photos/NaN.png", "O prelegentach", "logo"]
+];
+
+const videos = ["5G2CMJgIJUo", "YZ3wKkFoabU", "qWD0X0DuIT4", "VOkKmd9ABPY", "h62e5VwTsfE", "dzUlAjlZwtM"];
 
 const embed = id => `<iframe src="https://www.youtube.com/embed/${id}" title="YouTube video player" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
 
@@ -146,7 +164,13 @@ const meta = (who, n) => (who || n) ? `
   </div>` : '';
 
 function day(i) {
-  $('#slots').innerHTML = days[i].map(s => {
+  const tabs = $('#tabs');
+  tabs.innerHTML = days.map((d, j) => `<button type="button" role="tab" class="day-label${j === i ? ' on' : ''}" aria-selected="${j === i}" data-day="${j}">${d.label}</button>`).join('');
+  tabs.querySelectorAll('button').forEach(b => {
+    b.onclick = () => day(+b.dataset.day);
+  });
+
+  $('#slots').innerHTML = days[i].slots.map(s => {
     const chips = [
       s[5] ? `<span class="chip kind">${s[5]}</span>` : '',
       s[2] ? `<span class="chip by">${s[2]}</span>` : '',
@@ -163,7 +187,7 @@ function day(i) {
           <h4>${s[1]}</h4>
           ${chips ? `<div class="meta">${chips}</div>` : ''}
         </div>
-        <span class="tag">${s[3]}</span>
+        ${s[3] ? `<span class="tag">${s[3]}</span>` : ''}
       </div>
     `;
   }).join('');
@@ -171,51 +195,54 @@ function day(i) {
 
 day(0);
 
-const people = $('#people');
+function buildCards(list, offset = 0) {
+  return list.map((s, i) => {
+    const card = document.createElement('article');
+    card.className = 'card v' + ((i + offset) % 3) + (s[5] ? ' ' + s[5] : '');
+    card.innerHTML = `
+      <div class="avatar" aria-hidden="true">${s[3] ? `<img src="${s[3]}" alt="" onerror="this.replaceWith('${s[0][0]}')">` : s[0][0]}</div>
+      <div class="b">
+        <h4>${s[0]}</h4>
+        <p class="role mono">${s[1]}</p>
+        <button type="button" aria-expanded="false">${s[4] || 'O prelegencie'}</button>
+        <p class="bio">${s[2]}</p>
+      </div>
+    `;
 
-const cards = speakers.map(s => {
-  const card = document.createElement('article');
-  card.className = 'card';
-  card.innerHTML = `
-    <div class="avatar" aria-hidden="true">${s[3] ? `<img src="${s[3]}" alt="" onerror="this.replaceWith('${s[0][0]}')">` : s[0][0]}</div>
-    <div class="b">
-      <h4>${s[0]}</h4>
-      <p class="role mono">${s[1]}</p>
-      <button type="button" aria-expanded="false">${s[4] || 'O prelegencie'}</button>
-      <p class="bio">${s[2]}</p>
-    </div>
-  `;
+    card.querySelector('button').onclick = e => {
+      const isOpen = card.classList.toggle('open');
+      e.currentTarget.setAttribute('aria-expanded', isOpen);
+    };
 
-  card.querySelector('button').onclick = e => {
-    const isOpen = card.classList.toggle('open');
-    e.currentTarget.setAttribute('aria-expanded', isOpen);
-  };
-
-  return card;
-});
-
-cards.forEach((card, i) => card.classList.add('v' + (i % 3)));
-
-let colCount = 0;
-
-function layout() {
-  const w = people.clientWidth;
-  if (!w) return;
-  const n = Math.max(1, Math.floor((w + 18) / 238));
-  if (n === colCount) return;
-  colCount = n;
-  people.innerHTML = '';
-  const cols = Array.from({ length: n }, () => {
-    const col = document.createElement('div');
-    col.className = 'col';
-    people.appendChild(col);
-    return col;
+    return card;
   });
-  cards.forEach((card, i) => cols[i % n].appendChild(card));
 }
 
-new ResizeObserver(layout).observe(people);
-layout();
+function masonry(container, cards) {
+  let colCount = 0;
+
+  function layout() {
+    const w = container.clientWidth;
+    if (!w) return;
+    const n = Math.max(1, Math.floor((w + 18) / 238));
+    if (n === colCount) return;
+    colCount = n;
+    container.innerHTML = '';
+    const cols = Array.from({ length: n }, () => {
+      const col = document.createElement('div');
+      col.className = 'col';
+      container.appendChild(col);
+      return col;
+    });
+    cards.forEach((card, i) => cols[i % n].appendChild(card));
+  }
+
+  new ResizeObserver(layout).observe(container);
+  layout();
+}
+
+masonry($('#people'), buildCards(upcomingSpeakers));
+masonry($('#peoplePast'), buildCards(speakers));
 
 const galleryFiles = window.GALLERY || [];
 
