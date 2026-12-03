@@ -115,6 +115,7 @@ const days = [
       ["17:35", "Skąd się tu wziął ten wampir? Jak ewoluowały gry RPG.", "Daniel Okoniewski", "1.47", 2, "Prelekcja"],
       ["18:30", "Od Polan do Blacktail. Słowiańszczyzna w grach wideo przed i po Wiedźminie.", "Jagoda Kościelniak", "1.47", 2, "Prelekcja"],
       ["18:30", "Pracownia artystyczna Boo!", "NaN++", "2.53", 1, "Warsztaty"],
+      ["19:05", "Why we should all make remakes.", "Alex Polin", "1.47", 4, "Prelekcja"],
       ["20:15", "Jak zmieniły się gry jako medium?", "Jakub Szczęsny", "1.47", 0, "Panel dyskusyjny"]
     ]
   },
