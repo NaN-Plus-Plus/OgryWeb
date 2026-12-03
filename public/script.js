@@ -110,11 +110,12 @@ const days = [
   {
     label: "4.12",
     slots: [
-      ["16:30", "Otwarcie wydarzenia.", "", "-", 0, ""],
-      ["16:30", "Panel 1.", "NaN++", "-", 1, "Warsztaty"],
-      ["17:00", "Część konferencyjna.", "", "-", 0, "Konferencja"],
-      ["18:15", "Panel 2.", "", "-", 0, "Warsztaty"],
-      ["20:15", "Zakończenie wydarzenia.", "", "-", 0, ""]
+      ["16:30", "Zbuduj swój czołg!", "NaN++", "2.53", 1, "Warsztaty"],
+      ["17:00", "Gry w edukacji, edukacja w grach - czyli jak oszukać nasze mózgi.", "Kajetan Sterna", "1.47", 2, "Prelekcja"],
+      ["17:35", "Skąd się tu wziął ten wampir? Jak ewoluowały gry RPG.", "Daniel Okoniewski", "1.47", 2, "Prelekcja"],
+      ["18:30", "Od Polan do Blacktail. Słowiańszczyzna w grach wideo przed i po Wiedźminie.", "Jagoda Kościelniak", "1.47", 2, "Prelekcja"],
+      ["18:30", "Pracownia artystyczna Boo!", "NaN++", "2.53", 1, "Warsztaty"],
+      ["20:15", "Jak zmieniły się gry jako medium?", "Jakub Szczęsny", "1.47", 0, "Panel dyskusyjny"]
     ]
   },
   {
@@ -143,8 +144,11 @@ const speakers = [
 ];
 
 const upcomingSpeakers = [
-  ["Alex Polin", "Why we should all make remakes.", "Academic Teacher at PJATK. 10 years of experience as QA analyst + 5 years in Game Dev as a designer, manager and producer working on Mobile, VR and PC titles. Ex. Head of Studio at Chronospace. Currently an Academic Teacher at PJATK Gdansk and a lecturer at the University of Gdansk, teaching Game Design and Management subjects.", "img/photos/AP.png", "O prelegencie"],
-  ["NaN++", "-", "Koło naukowe NaN++ to grupa miłośników game devu i wszystkiego, co się z nim wiąże. Dzielimy się swoją wiedzą z innymi, ucząc się od siebie nawzajem.", "img/photos/NaN.png", "O prelegentach", "logo"]
+  ["Alex Polin", "Why we should all make remakes.", "Academic Teacher at PJATK. 10 years of experience as QA analyst + 5 years in Game Dev as a designer, manager and producer working on Mobile, VR and PC titles. Ex. Head of Studio at Chronospace. Currently an Academic Teacher at PJATK Gdansk and a lecturer at the University of Gdansk, teaching Game Design and Management subjects.", "img/photos/AP.png"],
+  ["NaN++", "Warsztaty z game dev'u i pixel art'a.", "Koło naukowe NaN++ to grupa miłośników game dev'u i wszystkiego, co się z nim wiąże. Dzielimy się swoją wiedzą z innymi, ucząc się od siebie nawzajem.", "img/photos/NaN.png", "O prelegentach", "logo"],
+  ["Kajetan Sterna", "Gry w edukacji, edukacja w grach - czyli jak oszukać nasze mózgi.", "Student prawa, pasjonat historii, twórca gier i entuzjasta wszystkiego co pozwala spędzić kilka godzin nad mapą. Od kilku lat projektuje gry z pogranicza ekonomii, polityki, strategii. Od roku działa w fundacji Patrz Szerzej, gdzie zajmuje się praktycznym wykorzystaniem gier w edukacji obywatelskiej.", "img/photos/KS.png"],
+  ["Jagoda Kościelniak", "Od Polan do Blacktail. Słowiańszczyzna w grach wideo przed i po Wiedźminie.", "Adiunktka w Katedrze Badania Gier i Kultury Cyfrowej na UKW w Bydgoszczy, gdzie prowadzi zajęcia m.in. z kontekstów kulturowych i warstwy artystycznej w grach. Z wykształcenia slawistka, w związku z czym jej zainteresowania badawcze to głównie reprezentacje szeroko pojętej słowiańszczyzny w grach, zarówno tej dawnej jak i współczesnej.", "img/photos/JK.png", "O prelegentce"],
+  ["Daniel Okoniewski", "Skąd się tu wziął ten wampir? Jak ewoluowały gry RPG.", "Daniel Okoniewski (aka Gumal) – na co dzień SysAdmin na Uniwersytecie Gdańskim i Mistrz Gry w grupie Niecne RPGi. W gry fabularne gra dłużej, niż niektórzy studenci żyją. Lubi pisać własne scenariusze, a od niedawna jeden z nich – do systemu RŌNIN – można pobrać za darmo na stronie wydawnictwa Rare Printed Gear.", "img/photos/DO.png"]
 ];
 
 const videos = ["5G2CMJgIJUo", "YZ3wKkFoabU", "qWD0X0DuIT4", "VOkKmd9ABPY", "h62e5VwTsfE", "dzUlAjlZwtM"];

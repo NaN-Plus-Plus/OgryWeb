@@ -439,7 +439,8 @@ a:hover { color: var(--green); }
   display: grid;
   place-items: center;
   aspect-ratio: 1 / 1;
-  padding: 18%;
+  padding: 15%;
+  padding-top: 25%;
   box-sizing: border-box;
 }
 
