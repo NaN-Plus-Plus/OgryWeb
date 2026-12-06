@@ -73,7 +73,8 @@ let lbOpener = null;
 function showPhoto(i) {
   const n = galleryFiles.length;
   lbIndex = (i + n) % n;
-  lbImg.src = 'img/photos/gallery/' + encodeURIComponent(galleryFiles[lbIndex]);
+  const shot = galleryFiles[lbIndex];
+  lbImg.src = 'img/photos/gallery/' + encodeURIComponent(shot.date) + '/' + encodeURIComponent(shot.file);
 }
 
 function openLightbox(i, opener) {
@@ -137,19 +138,19 @@ const days = [
 ];
 
 const speakers = [
-  ["Jan Marcinkowski", "Warsztat tłumacza a rosnąca rola AI - czy jest się czego bać?", "Absolwent Filologii Angielskiej UG, wieloletni tłumacz gier wideo i planszowych z doświadczeniem w tłumaczeniach oprogramowania oraz list dialogowych dla filmów i seriali, współautor książki o analizie w grywalizacji pt. 'Przywilej Korzyści'. Doświadczony kierownik zespołu obsługi klienta w dużej polskiej firmie IT - GetResponse, która świadczy usługi ułatwiające firmom prowadzenie działalności. Zwolennik idei, że słowa naprawdę mają znaczenie.", "img/photos/JM.png"],
-  ["Paulina Michałowska", "Gry niezależne językowo - Czy to się opłaca?", "Head of Creative w Winning Moves | Projektantka gier & Wykładowczyni. Od niemal dekady związana z branżą gier planszowych i zabawek. Jako Head of Creative w Winning Moves odpowiada za development gier planszowych, karcianych i puzzli – od konceptu po produkcję. Od 9 lat współpracuje z Sirius Game Studio. Na Uniwersytecie Gdańskim uczy pierwszych kroków w projektowaniu gier oraz zarządzania projektami kreatywnymi. Współautorka innowacji edukacyjnych. Prywatnie fanka gier fabularnych, budowania scenografii i tabelek w Excelu.", "img/photos/PM.png", "O prelegentce"],
-  ["Aleks Boniewski", "Groza, która nie krzyczy. O pisaniu horroru przez milczenie.", "Narrative Designer w Triphobia Studio. Składa świat Nightmare Loop w spójną opowieść i pilnuje kontaktu z graczami. Fan grozy, która nie krzyczy: tylko przestawia meble, kiedy nie patrzysz.", "img/photos/AB.png"],
-  ["Maciej Król", "Realia historyczne w grach bitewnych.", "Doświadczony specjalista i weteran branży gier oraz rekonstrukcji historycznej. Z rynkiem gier wargamingowych i bitewnych związany jest od ponad 25 lat, a swoją pasję od ponad dwóch dekad rozwija również w obszarze rekonstrukcji historycznej.", "img/photos/MK.png"],
-  ["Brenton Wildes", "The history of Lingo.", "Brenton Wildes has been a fan of games and puzzles since he was a young child. Creator of Lingo, Lingo 2, and the upcoming title Commune, his games explore the weirdness of language from within a giant puzzle box. Brenton holds a Master's degree in Computer Science. A former educator, he has worked as a software developer for the past decade. He is from Florida, USA, where he lives with his wife and three kids.", "img/photos/BW.png"],
+  ["Jan Marcinkowski", "Warsztat tłumacza a rosnąca rola AI - czy jest się czego bać?", "Absolwent Filologii Angielskiej UG, wieloletni tłumacz gier wideo i planszowych z doświadczeniem w tłumaczeniach oprogramowania oraz list dialogowych dla filmów i seriali, współautor książki o analizie w grywalizacji pt. 'Przywilej Korzyści'. Doświadczony kierownik zespołu obsługi klienta w dużej polskiej firmie IT - GetResponse, która świadczy usługi ułatwiające firmom prowadzenie działalności. Zwolennik idei, że słowa naprawdę mają znaczenie.", "img/photos/prelegenci/JM.png"],
+  ["Paulina Michałowska", "Gry niezależne językowo - Czy to się opłaca?", "Head of Creative w Winning Moves | Projektantka gier & Wykładowczyni. Od niemal dekady związana z branżą gier planszowych i zabawek. Jako Head of Creative w Winning Moves odpowiada za development gier planszowych, karcianych i puzzli – od konceptu po produkcję. Od 9 lat współpracuje z Sirius Game Studio. Na Uniwersytecie Gdańskim uczy pierwszych kroków w projektowaniu gier oraz zarządzania projektami kreatywnymi. Współautorka innowacji edukacyjnych. Prywatnie fanka gier fabularnych, budowania scenografii i tabelek w Excelu.", "img/photos/prelegenci/PM.png", "O prelegentce"],
+  ["Aleks Boniewski", "Groza, która nie krzyczy. O pisaniu horroru przez milczenie.", "Narrative Designer w Triphobia Studio. Składa świat Nightmare Loop w spójną opowieść i pilnuje kontaktu z graczami. Fan grozy, która nie krzyczy: tylko przestawia meble, kiedy nie patrzysz.", "img/photos/prelegenci/AB.png"],
+  ["Maciej Król", "Realia historyczne w grach bitewnych.", "Doświadczony specjalista i weteran branży gier oraz rekonstrukcji historycznej. Z rynkiem gier wargamingowych i bitewnych związany jest od ponad 25 lat, a swoją pasję od ponad dwóch dekad rozwija również w obszarze rekonstrukcji historycznej.", "img/photos/prelegenci/MK.png"],
+  ["Brenton Wildes", "The history of Lingo.", "Brenton Wildes has been a fan of games and puzzles since he was a young child. Creator of Lingo, Lingo 2, and the upcoming title Commune, his games explore the weirdness of language from within a giant puzzle box. Brenton holds a Master's degree in Computer Science. A former educator, he has worked as a software developer for the past decade. He is from Florida, USA, where he lives with his wife and three kids.", "img/photos/prelegenci/BW.png"],
 ];
 
 const upcomingSpeakers = [
-  ["Alex Polin", "Why we should all make remakes.", "Academic Teacher at PJATK. 10 years of experience as QA analyst + 5 years in Game Dev as a designer, manager and producer working on Mobile, VR and PC titles. Ex. Head of Studio at Chronospace. Currently an Academic Teacher at PJATK Gdansk and a lecturer at the University of Gdansk, teaching Game Design and Management subjects.", "img/photos/AP.png"],
-  ["NaN++", "Warsztaty z game dev'u i pixel art'a.", "Koło naukowe NaN++ to grupa miłośników game dev'u i wszystkiego, co się z nim wiąże. Dzielimy się swoją wiedzą z innymi, ucząc się od siebie nawzajem.", "img/photos/NaN.png", "O prelegentach", "logo"],
-  ["Kajetan Sterna", "Gry w edukacji, edukacja w grach - czyli jak oszukać nasze mózgi.", "Student prawa, pasjonat historii, twórca gier i entuzjasta wszystkiego co pozwala spędzić kilka godzin nad mapą. Od kilku lat projektuje gry z pogranicza ekonomii, polityki, strategii. Od roku działa w fundacji Patrz Szerzej, gdzie zajmuje się praktycznym wykorzystaniem gier w edukacji obywatelskiej.", "img/photos/KS.png"],
-  ["Jagoda Kościelniak", "Od Polan do Blacktail. Słowiańszczyzna w grach wideo przed i po Wiedźminie.", "Adiunktka w Katedrze Badania Gier i Kultury Cyfrowej na UKW w Bydgoszczy, gdzie prowadzi zajęcia m.in. z kontekstów kulturowych i warstwy artystycznej w grach. Z wykształcenia slawistka, w związku z czym jej zainteresowania badawcze to głównie reprezentacje szeroko pojętej słowiańszczyzny w grach, zarówno tej dawnej jak i współczesnej.", "img/photos/JK.png", "O prelegentce"],
-  ["Daniel Okoniewski", "Skąd się tu wziął ten wampir? Jak ewoluowały gry RPG.", "Daniel Okoniewski (aka Gumal) – na co dzień SysAdmin na Uniwersytecie Gdańskim i Mistrz Gry w grupie Niecne RPGi. W gry fabularne gra dłużej, niż niektórzy studenci żyją. Lubi pisać własne scenariusze, a od niedawna jeden z nich – do systemu RŌNIN – można pobrać za darmo na stronie wydawnictwa Rare Printed Gear.", "img/photos/DO.png"]
+  ["Alex Polin", "Why we should all make remakes.", "Academic Teacher at PJATK. 10 years of experience as QA analyst + 5 years in Game Dev as a designer, manager and producer working on Mobile, VR and PC titles. Ex. Head of Studio at Chronospace. Currently an Academic Teacher at PJATK Gdansk and a lecturer at the University of Gdansk, teaching Game Design and Management subjects.", "img/photos/prelegenci/AP.png"],
+  ["NaN++", "Warsztaty z game dev'u i pixel art'a.", "Koło naukowe NaN++ to grupa miłośników game dev'u i wszystkiego, co się z nim wiąże. Dzielimy się swoją wiedzą z innymi, ucząc się od siebie nawzajem.", "img/photos/prelegenci/NaN.png", "O prelegentach", "logo"],
+  ["Kajetan Sterna", "Gry w edukacji, edukacja w grach - czyli jak oszukać nasze mózgi.", "Student prawa, pasjonat historii, twórca gier i entuzjasta wszystkiego co pozwala spędzić kilka godzin nad mapą. Od kilku lat projektuje gry z pogranicza ekonomii, polityki, strategii. Od roku działa w fundacji Patrz Szerzej, gdzie zajmuje się praktycznym wykorzystaniem gier w edukacji obywatelskiej.", "img/photos/prelegenci/KS.png"],
+  ["Jagoda Kościelniak", "Od Polan do Blacktail. Słowiańszczyzna w grach wideo przed i po Wiedźminie.", "Adiunktka w Katedrze Badania Gier i Kultury Cyfrowej na UKW w Bydgoszczy, gdzie prowadzi zajęcia m.in. z kontekstów kulturowych i warstwy artystycznej w grach. Z wykształcenia slawistka, w związku z czym jej zainteresowania badawcze to głównie reprezentacje szeroko pojętej słowiańszczyzny w grach, zarówno tej dawnej jak i współczesnej.", "img/photos/prelegenci/JK.png", "O prelegentce"],
+  ["Daniel Okoniewski", "Skąd się tu wziął ten wampir? Jak ewoluowały gry RPG.", "Daniel Okoniewski (aka Gumal) – na co dzień SysAdmin na Uniwersytecie Gdańskim i Mistrz Gry w grupie Niecne RPGi. W gry fabularne gra dłużej, niż niektórzy studenci żyją. Lubi pisać własne scenariusze, a od niedawna jeden z nich – do systemu RŌNIN – można pobrać za darmo na stronie wydawnictwa Rare Printed Gear.", "img/photos/prelegenci/DO.png"]
 ];
 
 const videos = ["5G2CMJgIJUo", "YZ3wKkFoabU", "qWD0X0DuIT4", "VOkKmd9ABPY", "h62e5VwTsfE", "dzUlAjlZwtM"];
@@ -249,15 +250,24 @@ function masonry(container, cards) {
 masonry($('#people'), buildCards(upcomingSpeakers));
 masonry($('#peoplePast'), buildCards(speakers));
 
-const galleryFiles = window.GALLERY || [];
+const galleryData = window.GALLERY || {};
 
-const photo = file => `<button type="button" class="pic"><img src="img/photos/gallery/${encodeURIComponent(file)}" alt="" loading="lazy" decoding="async"></button>`;
+const photo = (date, file) => `<button type="button" class="pic"><img src="img/photos/gallery/${encodeURIComponent(date)}/${encodeURIComponent(file)}" alt="" loading="lazy" decoding="async"></button>`;
 
-$('#ggrid').innerHTML = galleryFiles.length
-  ? galleryFiles.map(photo).join('')
-  : ["", "", "", "", "", "", "", "", ""].map(tile).join('');
+const galleryDates = Object.keys(galleryData);
+const galleryFiles = galleryDates.flatMap(date => galleryData[date].map(file => ({ date, file })));
 
-$('#ggrid').querySelectorAll('.pic').forEach((button, i) => {
+function fillGrid(id, date) {
+  const files = galleryData[date] || [];
+  $(id).innerHTML = files.length
+    ? files.map(file => photo(date, file)).join('')
+    : ["", "", "", "", "", "", "", "", ""].map(tile).join('');
+}
+
+fillGrid('#ggrid', "4.12");
+fillGrid('#ggridPast', "6.11");
+
+document.querySelectorAll('#gallery .pic').forEach((button, i) => {
   button.onclick = () => openLightbox(i, button);
 });
 
