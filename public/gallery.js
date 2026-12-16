@@ -1,5 +1,5 @@
 window.GALLERY = {
-  "4.12": [
+  "04.12": [
     "DSC_9236.jpg",
     "DSC_9244.jpg",
     "DSC_9264.jpg",
@@ -28,7 +28,7 @@ window.GALLERY = {
     "DSC_9641.jpg",
     "DSC_9656.jpg"
   ],
-  "6.11": [
+  "06.11": [
     "DSC_8616.JPG",
     "DSC_8650.JPG",
     "DSC_8672.JPG",
