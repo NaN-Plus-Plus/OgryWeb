@@ -108,8 +108,14 @@ lightbox.onclick = e => {
 };
 
 const days = [
+  //{
+    //label: "08.01",
+    //slots: [
+      //["-", "TBA", "-", "-", 0, "-"],
+    //]
+  //},
   {
-    label: "4.12",
+    label: "04.12",
     slots: [
       ["16:30", "Zbuduj swój czołg!", "NaN++", "2.53", 1, "Warsztaty"],
       ["17:00", "Gry w edukacji, edukacja w grach - czyli jak oszukać nasze mózgi.", "Kajetan Sterna", "1.47", 2, "Prelekcja"],
@@ -121,7 +127,7 @@ const days = [
     ]
   },
   {
-    label: "6.11",
+    label: "06.11",
     slots: [
       ["13:00", "Rozpoczęcie wydarzenia i otwarcie wystawy Komunikacja Niewerbalna w Grach.", "", "Hol", 0, ""],
       ["13:15", "Realia historyczne w grach bitewnych.", "Maciej Król", "1.43", 2, "Prelekcja"],
@@ -145,6 +151,11 @@ const speakers = [
   ["Brenton Wildes", "The history of Lingo.", "Brenton Wildes has been a fan of games and puzzles since he was a young child. Creator of Lingo, Lingo 2, and the upcoming title Commune, his games explore the weirdness of language from within a giant puzzle box. Brenton holds a Master's degree in Computer Science. A former educator, he has worked as a software developer for the past decade. He is from Florida, USA, where he lives with his wife and three kids.", "img/photos/prelegenci/BW.png"],
 ];
 
+const januarySpeakers = [
+  ["Mateusz Witczak", "Jak NIE promować gry w mediach!", "Filip „chrzuszczu” Chrzuszcz & Mateusz Witczak napiętnują kiepskie prasówki (by następnie wyłożyć, jak napisać dobrą informację prasową) i pochylą się nad PR-owymi fakapami (radząc, jak sobie z nimi radzić). Ponadto nasi goście wyciągną wnioski z komunikacyjnych błędów studiów/wydawców/marek, a także podpowiedzą, jak zainteresować grą media.", "img/photos/prelegenci/MW.png"],
+  ["Krzysztof M. Maj", "Interfejsy w grach i problemy z nimi", "Groznawca, tutor akademicki i wykładowca na Wydziale Humanistycznym AGH, gdzie spełnia swe odwieczne fanowskie marzenie o zajmowaniu się zawodowo fantastyką i grami wideo; autor dwóch książek o teorii fantastyki, Allotopie (2015) oraz Światotwórstwo w fantastyce (2019); vloguje o grach, fantastyce i kulturze na YouTubie.", "img/photos/prelegenci/KM.png"]
+];
+
 const upcomingSpeakers = [
   ["Alex Polin", "Why we should all make remakes.", "Academic Teacher at PJATK. 10 years of experience as QA analyst + 5 years in Game Dev as a designer, manager and producer working on Mobile, VR and PC titles. Ex. Head of Studio at Chronospace. Currently an Academic Teacher at PJATK Gdansk and a lecturer at the University of Gdansk, teaching Game Design and Management subjects.", "img/photos/prelegenci/AP.png"],
   ["NaN++", "Warsztaty z game dev'u i pixel art'a.", "Koło naukowe NaN++ to grupa miłośników game dev'u i wszystkiego, co się z nim wiąże. Dzielimy się swoją wiedzą z innymi, ucząc się od siebie nawzajem.", "img/photos/prelegenci/NaN.png", "O prelegentach", "logo"],
@@ -153,7 +164,8 @@ const upcomingSpeakers = [
   ["Daniel Okoniewski", "Skąd się tu wziął ten wampir? Jak ewoluowały gry RPG.", "Daniel Okoniewski (aka Gumal) – na co dzień SysAdmin na Uniwersytecie Gdańskim i Mistrz Gry w grupie Niecne RPGi. W gry fabularne gra dłużej, niż niektórzy studenci żyją. Lubi pisać własne scenariusze, a od niedawna jeden z nich – do systemu RŌNIN – można pobrać za darmo na stronie wydawnictwa Rare Printed Gear.", "img/photos/prelegenci/DO.png"]
 ];
 
-const videos = ["5G2CMJgIJUo", "YZ3wKkFoabU", "qWD0X0DuIT4", "VOkKmd9ABPY", "h62e5VwTsfE", "dzUlAjlZwtM"];
+const videos = ["lzXG66lbkNY", "sQzgBVcPmgk", "doXLUi9ny9c", "FwPWfjlZZL8", "nf_5_DsWv0E"];
+const videosPast = ["5G2CMJgIJUo", "YZ3wKkFoabU", "qWD0X0DuIT4", "VOkKmd9ABPY", "h62e5VwTsfE", "dzUlAjlZwtM"];
 
 const embed = id => `<iframe src="https://www.youtube.com/embed/${id}" title="YouTube video player" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
 
@@ -247,6 +259,7 @@ function masonry(container, cards) {
   layout();
 }
 
+masonry($('#peopleJan'), buildCards(januarySpeakers));
 masonry($('#people'), buildCards(upcomingSpeakers));
 masonry($('#peoplePast'), buildCards(speakers));
 
@@ -264,11 +277,11 @@ function fillGrid(id, date) {
     : ["", "", "", "", "", "", "", "", ""].map(tile).join('');
 }
 
-fillGrid('#ggrid', "4.12");
-fillGrid('#ggridPast', "6.11");
+fillGrid('#ggrid', "04.12");
+fillGrid('#ggridPast', "06.11");
 
 document.querySelectorAll('#gallery .pic').forEach((button, i) => {
   button.onclick = () => openLightbox(i, button);
 });
 
-$('#arch').innerHTML = `<div class="vids">${videos.map(embed).join('')}</div>`;
+$('#arch').innerHTML = `<div class="vids">${videos.map(embed).join('')}</div><div class="past-sep" role="separator"><span class="mono">06.11</span></div><div class="vids">${videosPast.map(embed).join('')}</div>`;
